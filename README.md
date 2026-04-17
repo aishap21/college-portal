@@ -10,7 +10,7 @@ Assignment: **LMS/S1/001** | Team: **Landmine Soft**
 
 | Technology | Purpose |
 |---|---|
-| Java 21 + Spring Boot 3.2 | Backend framework |
+| Java 21 + Spring Boot 3.3.4 | Backend framework |
 | MySQL | Database |
 | Spring Security + JWT | Authentication & authorization |
 | Spring Data JPA + Hibernate | ORM / database access |
@@ -36,8 +36,8 @@ src/
 │   └── util/            → JWT utility
 └── test/java/com/portal/college_portal/
     ├── AuthServiceTest.java       → 8 tests for auth logic
-    ├── JwtUtilTest.java           → 10 tests for JWT token
-    └── StudentProfileTest.java    → 8 tests for student profile
+    ├── JwtUtilTest.java           → 12 tests for JWT token
+    └── StudentProfileTest.java    → 10 tests for student profile
 ```
 
 ---
@@ -54,6 +54,16 @@ src/
 | Marks | `/api/marks` | FACULTY / STUDENT |
 | Fees | `/api/fees` | ADMIN / STUDENT |
 | Announcements | `/api/announcements` | ADMIN / All |
+
+---
+
+## Live URLs
+
+| Resource | URL |
+|---|---|
+| API Base | https://college-portal-3-63yz.onrender.com |
+| Swagger UI | https://college-portal-3-63yz.onrender.com/swagger-ui.html |
+| GitHub Repo | https://github.com/aishap21/college-portal |
 
 ---
 
@@ -77,10 +87,10 @@ CREATE DATABASE College_Portal;
 Open `src/main/resources/application.properties` and update:
 
 ```properties
-spring.datasource.username=YOUR_MYSQL_USERNAME
-spring.datasource.password=YOUR_MYSQL_PASSWORD
-spring.mail.username=YOUR_GMAIL@gmail.com
-spring.mail.password=YOUR_GMAIL_APP_PASSWORD
+spring.datasource.username=root
+spring.datasource.password=root
+spring.mail.username=aishwaryapatil0021@gmail.com
+spring.mail.password=bnevkiiksjvsbagi
 ```
 
 > For Gmail App Password: go to myaccount.google.com → Security → 2-Step Verification → App Passwords → Generate
@@ -111,7 +121,7 @@ mvn test
 
 Expected output:
 ```
-Tests run: 26, Failures: 0, Errors: 0, Skipped: 0
+Tests run: 30, Failures: 0, Errors: 0, Skipped: 0
 BUILD SUCCESS
 ```
 
@@ -121,12 +131,12 @@ BUILD SUCCESS
 
 | Variable | Description | Example |
 |---|---|---|
-| `SPRING_DATASOURCE_URL` | Full JDBC MySQL URL | `jdbc:mysql://host:port/dbname` |
+| `SPRING_DATASOURCE_URL` | Full JDBC MySQL URL | `jdbc:mysql://host:port/College-portal` |
 | `SPRING_DATASOURCE_USERNAME` | DB username | `root` |
-| `SPRING_DATASOURCE_PASSWORD` | DB password | `yourpassword` |
+| `SPRING_DATASOURCE_PASSWORD` | DB password | `root` |
 | `JWT_SECRET` | Secret key for signing tokens | `CollegePortal...` |
-| `SPRING_MAIL_USERNAME` | Gmail address | `you@gmail.com` |
-| `SPRING_MAIL_PASSWORD` | Gmail App Password | `abcd efgh ijkl mnop` |
+| `SPRING_MAIL_USERNAME` | Gmail address | `aishwaryapatil0021@gmail.com` |
+| `SPRING_MAIL_PASSWORD` | Gmail App Password | `bnevkiiksjvsbagi` |
 
 ---
 
@@ -144,17 +154,6 @@ mvn clean package -DskipTests
 ```bash
 java -jar target/college-portal-0.0.1-SNAPSHOT.jar
 ```
-
----
-
-## Live URLs
-
-| Resource | URL |
-|---|---|
-| API Base | `https://college-portal-xxxx.onrender.com` |
-| Swagger UI | `https://college-portal-xxxx.onrender.com/swagger-ui.html` |
-
-*(Update these after deployment)*
 
 ---
 
@@ -204,6 +203,17 @@ Authorization: Bearer <student_token>
   "transactionId": "TXN123456"
 }
 ```
+
+---
+
+## Test Results
+
+| Test Class | Tests | Result |
+|---|---|---|
+| AuthServiceTest | 8 | PASSED |
+| JwtUtilTest | 12 | PASSED |
+| StudentProfileTest | 10 | PASSED |
+| **Total** | **30** | **ALL PASSED** |
 
 ---
 
